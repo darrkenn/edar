@@ -1,3 +1,4 @@
 pub mod metadata;
 
-pub use metadata::{Extractor, FormatDuration, Metadata, MetadataError};
+pub use metadata::extraction::*;
+pub use metadata::{FormatDuration, Metadata, MetadataError};

@@ -1,10 +1,10 @@
 use std::time::Duration;
 
-use edar::{Extractor, FormatDuration};
+use edar::{FormatDuration, extract_metadata};
 
 #[test]
 fn test_mp3_extractor() {
-    let metadata = Extractor::extract_metadata("tests/assets/test_song.mp3").unwrap();
+    let metadata = extract_metadata("tests/assets/test_song.mp3").unwrap();
     assert_eq!("A_Song", metadata.title.unwrap());
     assert_eq!("darrkenn", metadata.artist.unwrap());
     assert_eq!("A_Album", metadata.album.unwrap());
@@ -24,7 +24,7 @@ fn test_mp3_extractor() {
 
 #[test]
 fn test_ogg_extractor() {
-    let metadata = Extractor::extract_metadata("tests/assets/test_song.ogg").unwrap();
+    let metadata = extract_metadata("tests/assets/test_song.ogg").unwrap();
     assert_eq!("A_Song", metadata.title.unwrap());
     assert_eq!("darrkenn", metadata.artist.unwrap());
     assert_eq!("A_Album", metadata.album.unwrap());
@@ -44,7 +44,7 @@ fn test_ogg_extractor() {
 
 #[test]
 fn test_flac_extractor() {
-    let metadata = Extractor::extract_metadata("tests/assets/test_song.flac").unwrap();
+    let metadata = extract_metadata("tests/assets/test_song.flac").unwrap();
     assert_eq!("A_Song", metadata.title.unwrap());
     assert_eq!("darrkenn", metadata.artist.unwrap());
     assert_eq!("A_Album", metadata.album.unwrap());
@@ -64,7 +64,7 @@ fn test_flac_extractor() {
 
 #[test]
 fn test_wav_extractor() {
-    let metadata = Extractor::extract_metadata("tests/assets/test_song.wav").unwrap();
+    let metadata = extract_metadata("tests/assets/test_song.wav").unwrap();
     assert_eq!("A_Song", metadata.title.unwrap());
     assert_eq!("darrkenn", metadata.artist.unwrap());
     assert_eq!("A_Album", metadata.album.unwrap());
