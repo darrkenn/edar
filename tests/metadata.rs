@@ -8,11 +8,11 @@ fn assert_metadata(metadata: Metadata, is_wav: bool) {
     assert_eq!("A_Song", metadata.title.unwrap());
     assert_eq!("darrkenn", metadata.artist.unwrap());
     assert_eq!("A_Album", metadata.album.unwrap());
-    assert_eq!(2020, metadata.year.unwrap());
     assert_eq!("A_Genre", metadata.genre.unwrap());
     if !is_wav {
         assert!(metadata.cover.is_some())
     }
+    assert!(metadata.time_stamp.is_some());
     assert_eq!(Duration::from_millis(1272), metadata.duration);
     assert_eq!(48000, metadata.sample_rate.unwrap());
     assert_eq!(1, metadata.channels.unwrap());

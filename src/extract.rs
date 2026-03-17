@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use lofty::{
     file::{AudioFile, TaggedFile, TaggedFileExt},
-    tag::{Accessor, Tag},
+    tag::{Accessor, Tag, items::Timestamp},
 };
 
 use crate::{Metadata, MetadataError};
@@ -15,7 +15,7 @@ pub fn extract_metadata(file_path: &str) -> Result<Metadata, MetadataError> {
             title: extract_title(&t),
             artist: extract_artist(&t),
             album: extract_album(&t),
-            year: extract_year(&t),
+            time_stamp: extract_time_stamp(&t),
             genre: extract_genre(&t),
             cover: extract_cover(&t),
             duration: extract_duration(&file),
@@ -27,7 +27,7 @@ pub fn extract_metadata(file_path: &str) -> Result<Metadata, MetadataError> {
             title: None,
             artist: None,
             album: None,
-            year: None,
+            time_stamp: None,
             genre: None,
             cover: None,
             duration: extract_duration(&file),
@@ -61,8 +61,8 @@ pub fn extract_album(tag: &Tag) -> Option<String> {
     tag.album().map(|a| a.to_string())
 }
 
-pub fn extract_year(tag: &Tag) -> Option<u32> {
-    tag.year()
+pub fn extract_time_stamp(tag: &Tag) -> Option<Timestamp> {
+    tag.date()
 }
 
 pub fn extract_genre(tag: &Tag) -> Option<String> {

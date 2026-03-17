@@ -1,11 +1,13 @@
 use std::{fmt, time::Duration};
 
+use lofty::tag::items::Timestamp;
+
 #[derive(Debug, Clone, Default)]
 pub struct Metadata {
     pub title: Option<String>,
     pub artist: Option<String>,
     pub album: Option<String>,
-    pub year: Option<u32>,
+    pub time_stamp: Option<Timestamp>,
     pub genre: Option<String>,
     pub cover: Option<Vec<u8>>,
     pub duration: Duration,

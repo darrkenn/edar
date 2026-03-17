@@ -19,8 +19,8 @@ macro_rules! extract {
     ("album", $tag:expr) => {
         extract_ablum($tag)
     };
-    ("year", $tag:expr) => {
-        extract_year($tag)
+    ("time_stamp", $tag:expr) => {
+        extract_time_stamp($tag)
     };
     ("genre", $tag:expr) => {
         extract_genre($tag)
